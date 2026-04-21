@@ -15,8 +15,29 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include('tarefas.urls')),
 ]
+
+from django.urls import path, include
+
+urlpatterns = [
+    ...
+    path('', include('usuarios.urls')),
+]
+def listar_tarefas(request):
+    tarefas = Tarefa.objects.all()
+
+    data = []
+    for t in tarefas:
+        data.append({
+            'id': t.id,
+            'titulo': t.titulo,
+            'descricao': t.descricao,
+            'usuario_responsavel': t.usuario_responsavel.nome if t.usuario_responsavel else None
+        })
+
+    return JsonResponse(data, safe=False)
